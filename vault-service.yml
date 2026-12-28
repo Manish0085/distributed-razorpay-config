@@ -1,0 +1,10 @@
+server:
+  port: 9010
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/razarpay-vault-db}
+
+vault:
+  master-key: 461c956511377b0d4dbcb771fb5b120361efecd59a486d50837e9927d15e932e
+    

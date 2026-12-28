@@ -1,0 +1,12 @@
+server:
+  port: 9030
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/razarpay-operations-db}
+
+app:
+  webhook:
+    delivery:
+      redis-key: "webhook-retry"
+      poll-batch-size: 100
