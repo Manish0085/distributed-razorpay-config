@@ -7,4 +7,7 @@ spring:
 
 jwt:
   secret-key: aa2VlIdo7DmPff40d6ySBVy612KK98H3f9onx3p5p68
+
+webhook:
+  secret-encryption-key: JveFJPXARYZVkKBHpt75WKtQ4XuVR0Pxn/8GkI10+EU=
     
