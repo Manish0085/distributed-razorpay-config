@@ -44,3 +44,13 @@ spring:
 jwt:
   secret-key: aa2VlIdo7DmPff40d6ySBVy612KK98H3f9onx3p5p68
 
+
+---
+
+spring:
+  config:
+    activate:
+    on-profile: k8s
+
+jwt:
+  secret-key: ${JWT_SECRET}
