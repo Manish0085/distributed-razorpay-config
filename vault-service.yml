@@ -16,20 +16,13 @@ spring:
 #             connectTimeout: 2000
 #             readTimeout: 3000  
 
-# resilience4j:
-#   circuitbreaker:
-#     instances:
-#       merchant-service:
-#         sliding-window-size: 10
-#         failure-rate-threshold: 50
-#         wait-duration-in-open-state: 10s
-#         permitted-number-of-calls-in-half-open-state: 3
-
-#       vault-service:
-#         sliding-window-size: 10
-#         failure-rate-threshold: 50
-#         wait-duration-in-open-state: 15s
-#         permitted-number-of-calls-in-half-open-state: 3
+resilience4j:
+  thread-pool-bulkhead:
+    instances:
+      vault-card-processor:
+        core-thread-poll-size: 5
+        max-thread-pool-size: 10
+        queue-capacity: 20
 
 vault:
   master-key: 461c956511377b0d4dbcb771fb5b120361efecd59a486d50837e9927d15e932e
