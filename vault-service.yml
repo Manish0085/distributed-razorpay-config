@@ -18,21 +18,21 @@ vault:
   master-key: 461c956511377b0d4dbcb771fb5b120361efecd59a486d50837e9927d15e932e
     
 
----
+# ---
 
-spring:
-  config:
-    activate:
-    on-profile: k8s
+# spring:
+#   config:
+#     activate:
+#     on-profile: k8s
 
-  datasource:
-    url: jdbc:postgresql://postgres.razorpay-core.svc.cluster.local:5432/razarpay-vault-db
-    username: vault_user
-    password: ${VAULT_DB_PASSWORD}
+#   datasource:
+#     url: jdbc:postgresql://postgres.razorpay-core.svc.cluster.local:5432/razarpay-vault-db
+#     username: vault_user
+#     password: ${VAULT_DB_PASSWORD}
 
 
-vault:
-  master-key: ${VAULT_MASTER_KEY}
+# vault:
+#   master-key: ${VAULT_MASTER_KEY}
 
 
 
