@@ -106,11 +106,11 @@ spring:
       enabled: false
 
 
-eureka:
-  client:
-    enabled: false
-    register-with-eureka: false
-    fetch-registry: false
+# eureka:
+#   client:
+#     enabled: false
+#     register-with-eureka: false
+#     fetch-registry: false
 
 
 management:
