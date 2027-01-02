@@ -30,7 +30,7 @@ spring:
         webmvc:
           routes:
             - id: merchant-service
-              uri: ${MERCHANT_SERVICE_URI:lb://merchant-service}
+              uri: lb://merchant-service
               predicates:
                 - Path=/v1/auth/**, /v1/merchants/**
 
@@ -40,17 +40,17 @@ spring:
                 - Path=/v1/orders/**, /v1/payments/**
 
             - id: vault-service
-              uri: ${VAULT_SERVICE_URI:lb://vault-service}
+              uri: lb://vault-service
               predicates:
                 - Path=/v1/vault/**
 
             - id: operations-service
-              uri: ${OPERATIONS_SERVICE_URI:lb://operations-service}
+              uri: lb://operations-service
               predicates:
                 - Path=/webhook/**
 
             - id: merchant-service-docs
-              uri: ${MERCHANT_SERVICE_URI:lb://merchant-service}
+              uri: lb://merchant-service
               predicates:
                 - Path=/merchant/v3/api-docs
               filters:
@@ -64,14 +64,14 @@ spring:
                 - SetPath=/v3/api-docs
 
             - id: vault-service-docs
-              uri: ${VAULT_SERVICE_URI:lb://vault-service}
+              uri: lb://vault-service
               predicates:
                 - Path=/vault/v3/api-docs
               filters:
                 - SetPath=/v3/api-docs
 
             - id: operations-service-docs
-              uri: ${OPERATIONS_SERVICE_URI:lb://operations-service}
+              uri: lb://operations-service
               predicates:
                 - Path=/operations/v3/api-docs
               filters:
