@@ -8,6 +8,14 @@ app:
       - "/v1/auth/**"
       - "/webhook/**"
       - "/actuator/**"
+      - "/swagger-ui/**"
+      - "/swagger-ui.html"
+      - "/v3/api-docs/**"
+      - "/merchant/v3/api-docs"
+      - "/payment/v3/api-docs"
+      - "/vault/v3/api-docs"
+      - "/operations/v3/api-docs"
+
       
   rate-limit:
     method: fixed
@@ -40,6 +48,49 @@ spring:
               uri: ${OPERATIONS_SERVICE_URI:lb://operations-service}
               predicates:
                 - Path=/webhook/**
+
+            - id: merchant-service-docs
+              uri: ${MERCHANT_SERVICE_URI:lb://merchant-service}
+              predicates:
+                - Path=/merchant/v3/api-docs
+              filters:
+                - SetPath=/v3/api-docs
+
+            - id: payment-service-docs
+              uri: ${PAYMENT_SERVICE_URI:lb://payment-service}
+              predicates:
+                - Path=/payment/v3/api-docs
+              filters:
+                - SetPath=/v3/api-docs
+
+            - id: vault-service-docs
+              uri: ${VAULT_SERVICE_URI:lb://vault-service}
+              predicates:
+                - Path=/vault/v3/api-docs
+              filters:
+                - SetPath=/v3/api-docs
+
+            - id: operations-service-docs
+              uri: ${OPERATIONS_SERVICE_URI:lb://operations-service}
+              predicates:
+                - Path=/operations/v3/api-docs
+              filters:
+                - SetPath=/v3/api-docs
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: Merchant Service
+        url: /merchant/v3/api-docs
+      - name: Payment Service
+        url: /payment/v3/api-docs
+      - name: Vault Service
+        url: /vault/v3/api-docs
+      - name: Operations Service
+        url: /operations/v3/api-docs
+    urls-primary-name: Payment Service
+                    
 
 jwt:
   secret-key: aa2VlIdo7DmPff40d6ySBVy612KK98H3f9onx3p5p68
