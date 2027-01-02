@@ -35,7 +35,7 @@ spring:
                 - Path=/v1/auth/**, /v1/merchants/**
 
             - id: payment-service
-              uri: ${PAYMENT_SERVICE_URI:lb://payment-service}
+              uri: lb://payment-service
               predicates:
                 - Path=/v1/orders/**, /v1/payments/**
 
@@ -57,7 +57,7 @@ spring:
                 - SetPath=/v3/api-docs
 
             - id: payment-service-docs
-              uri: ${PAYMENT_SERVICE_URI:lb://payment-service}
+              uri: lb://payment-service
               predicates:
                 - Path=/payment/v3/api-docs
               filters:
