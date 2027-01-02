@@ -12,7 +12,7 @@ spring:
         format_sql: false
   datasource:
     hikari:
-      maximum-pool-size: 10
+      maximum-pool-size: 5
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
